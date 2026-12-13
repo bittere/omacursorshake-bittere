@@ -88,7 +88,7 @@ void CHighresHandler::update() {
             loadedSize = size;
             loadedName = name;
 
-            Log::logger->log(Log::INFO, "[omacursorshake] loading hyprcursor theme '{}' at {}", name, size);
+            LOG(Log::INFO, "[omacursorshake] loading hyprcursor theme '{}' at {}", name, size);
 
             auto fut = std::async(std::launch::async, [=, style = style]() -> UP<Hyprcursor::CHyprcursorManager> {
                 auto options                 = Hyprcursor::SManagerOptions();
@@ -122,7 +122,7 @@ void CHighresHandler::update() {
         xcursor->loadTheme(name, (int)size, 1.0f);
         xcLoadedName = name;
         xcLoadedSize = size;
-        Log::logger->log(Log::INFO, "[omacursorshake] loaded XCursor theme '{}' at {}", name, size);
+        LOG(Log::INFO, "[omacursorshake] loaded XCursor theme '{}' at {}", name, size);
     }
 }
 
@@ -175,7 +175,7 @@ void CHighresHandler::loadShape(const std::string& name) {
         shape = name;
 
     if (!manager && managerFuture && managerFuture->wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
-        Log::logger->log(Log::INFO, "[omacursorshake] hyprcursor theme ready");
+        LOG(Log::INFO, "[omacursorshake] hyprcursor theme ready");
         manager       = managerFuture->get();
         managerFuture = nullptr;
         if (manager)
